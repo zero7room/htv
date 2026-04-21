@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rich Content Export · 30 Minute Showcase</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="deck">
+      <!-- ========== 1. TITLE ========== -->
+      <section class="slide slide-title is-active" data-page-id="title" data-duration="10000">
+        <div class="backdrop-aurora"></div>
+        <div class="slide-shell title-shell">
+          <p class="eyebrow reveal" data-delay="0">SHOWCASE · 32 SCENES · 30 MINUTES</p>
+          <h1 class="gradient-text hero-title">
+            <span class="char-reveal" data-delay="300">Segmented</span>
+            <span class="char-reveal" data-delay="500">HTML</span>
+            <span class="char-reveal" data-delay="700">Video</span>
+            <span class="char-reveal" data-delay="900">Export</span>
+          </h1>
+          <p class="lede reveal" data-delay="1800">
+            A deterministic pipeline — Playwright · Chromium CDP · libx264 · bt709 — captured
+            live, stitched into one MP4.
+          </p>
+          <div class="badge-row">
+            <span class="badge reveal" data-delay="3000">Playwright</span>
+            <span class="badge reveal" data-delay="3300">CDP Screencast</span>
+            <span class="badge reveal" data-delay="3600">FFmpeg · libx264</span>
+            <span class="badge reveal" data-delay="3900">yuv420p · bt709</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 2. AGENDA ========== -->
+      <section class="slide slide-agenda" data-page-id="agenda" data-duration="20000">
+        <div class="slide-shell">
+          <p class="eyebrow reveal" data-delay="0">02 · AGENDA</p>
+          <h2 class="reveal" data-delay="200">What you'll see</h2>
+          <ol class="agenda-list">
+            <li class="reveal" data-delay="800"><span class="idx">03</span> Code &amp; Terminal</li>
+            <li class="reveal" data-delay="1400"><span class="idx">04</span> Dashboard Metrics</li>
+            <li class="reveal" data-delay="2000"><span class="idx">05</span> Long-form Article</li>
+            <li class="reveal" data-delay="2600"><span class="idx">06</span> Event Timeline</li>
+            <li class="reveal" data-delay="3200"><span class="idx">07</span> Motion Physics</li>
+            <li class="reveal" data-delay="3800"><span class="idx">08</span> Geometric Patterns</li>
+            <li class="reveal" data-delay="4400"><span class="idx">09</span> Color &amp; Spectrum</li>
+            <li class="reveal" data-delay="5000"><span class="idx">10</span> Photo Gallery</li>
+            <li class="reveal" data-delay="5600"><span class="idx">11</span> Chat Interface</li>
+            <li class="reveal" data-delay="6200"><span class="idx">12</span> Data Table</li>
+            <li class="reveal" data-delay="6800"><span class="idx">13</span> Infographic Hub</li>
+            <li class="reveal" data-delay="7400"><span class="idx">14</span> Before / After</li>
+            <li class="reveal" data-delay="8000"><span class="idx">15</span> Number Rolodex</li>
+            <li class="reveal" data-delay="8600"><span class="idx">16</span> Credits</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ========== 3. CODE ========== -->
+      <section class="slide slide-code" data-page-id="code" data-duration="40000">
+        <div class="slide-shell code-shell">
+          <div class="terminal-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">~/projects/html-segmented-export</span>
+          </div>
+          <div class="terminal-body">
+            <pre class="terminal-line reveal" data-delay="0"><span class="prompt">$</span> <span class="token-name">pnpm</span> <span class="token-func">install</span></pre>
+            <pre class="terminal-line reveal token-output" data-delay="700">Lockfile is up to date, resolution step is skipped</pre>
+            <pre class="terminal-line reveal token-output" data-delay="1400">Packages: <span class="token-num">+387</span></pre>
+            <pre class="terminal-line reveal token-output" data-delay="2100">Progress: resolved 387, reused 387, downloaded 0, added 0</pre>
+            <pre class="terminal-line reveal token-output" data-delay="2800"><span class="ok">✓</span> done in 0.9s</pre>
+            <pre class="terminal-line reveal spacer" data-delay="3200"> </pre>
+            <pre class="terminal-line reveal" data-delay="3400"><span class="prompt">$</span> <span class="token-name">pnpm</span> <span class="token-func">test</span></pre>
+            <pre class="terminal-line reveal token-output" data-delay="4300">RUN  v3.2.4 /Users/eeo/code/test-cdp</pre>
+            <pre class="terminal-line reveal token-output" data-delay="5000"><span class="ok">✓</span> tests/unit/bridge/normalize-event.test.ts (3)</pre>
+            <pre class="terminal-line reveal token-output" data-delay="5400"><span class="ok">✓</span> tests/unit/recorder/recorder-state.test.ts (3)</pre>
+            <pre class="terminal-line reveal token-output" data-delay="5800"><span class="ok">✓</span> tests/unit/cli/parse-args.test.ts (7)</pre>
+            <pre class="terminal-line reveal token-output" data-delay="6200"><span class="ok">✓</span> tests/unit/browser/session-controller.test.ts (4)</pre>
+            <pre class="terminal-line reveal token-output" data-delay="6600"><span class="ok">✓</span> tests/unit/encoder/ffmpeg.test.ts (3)</pre>
+            <pre class="terminal-line reveal token-output" data-delay="7000"><span class="ok">✓</span> tests/unit/server/create-static-server.test.ts (1)</pre>
+            <pre class="terminal-line reveal token-output" data-delay="7400"><span class="ok">✓</span> tests/unit/recorder/cdp-screencast-recorder.test.ts (9)</pre>
+            <pre class="terminal-line reveal token-output" data-delay="7800">Test Files  7 passed (7) · Tests 30 passed (30)</pre>
+            <pre class="terminal-line reveal spacer" data-delay="8400"> </pre>
+            <pre class="terminal-line reveal" data-delay="8600"><span class="prompt">$</span> <span class="token-name">pnpm</span> <span class="token-func">render:rich</span></pre>
+            <pre class="terminal-line reveal token-output" data-delay="9400"><span class="token-comment">// 1. static server + launch chromium</span></pre>
+            <pre class="terminal-line reveal" data-delay="10200"><span class="token-keyword">const</span> <span class="token-name">server</span> <span class="token-op">=</span> <span class="token-func">await</span> <span class="token-func">createStaticServer</span><span class="token-punct">(</span><span class="token-string">'demo-rich'</span><span class="token-punct">);</span></pre>
+            <pre class="terminal-line reveal" data-delay="11400"><span class="token-keyword">const</span> <span class="token-name">browser</span> <span class="token-op">=</span> <span class="token-func">await</span> <span class="token-name">chromium</span><span class="token-punct">.</span><span class="token-func">launch</span><span class="token-punct">({</span> <span class="token-prop">headless</span><span class="token-op">:</span> <span class="token-keyword">true</span> <span class="token-punct">});</span></pre>
+            <pre class="terminal-line reveal token-output" data-delay="12400"><span class="token-comment">// 2. page-scoped CDP screencast</span></pre>
+            <pre class="terminal-line reveal" data-delay="13200"><span class="token-keyword">const</span> <span class="token-name">recorder</span> <span class="token-op">=</span> <span class="token-keyword">new</span> <span class="token-class">CdpScreencastRecorder</span><span class="token-punct">({</span> <span class="token-prop">session</span><span class="token-punct">,</span> <span class="token-prop">fps</span><span class="token-op">:</span> <span class="token-num">30</span> <span class="token-punct">});</span></pre>
+            <pre class="terminal-line reveal token-output" data-delay="14200"><span class="token-comment">// 3. segment loop</span></pre>
+            <pre class="terminal-line reveal token-output" data-delay="15000">▸ page-0000-title .......... <span class="ok">✓</span> 12.1 MB</pre>
+            <pre class="terminal-line reveal token-output" data-delay="15700">▸ page-0001-agenda ......... <span class="ok">✓</span> 18.4 MB</pre>
+            <pre class="terminal-line reveal token-output" data-delay="16400">▸ page-0002-code ........... <span class="ok">✓</span> 40.2 MB</pre>
+            <pre class="terminal-line reveal token-output" data-delay="17100">▸ page-0003-dashboard ...... <span class="ok">✓</span> 48.7 MB</pre>
+            <pre class="terminal-line reveal token-output" data-delay="17800">▸ page-0004-article ........ <span class="ok">✓</span> 52.9 MB</pre>
+            <pre class="terminal-line reveal token-output" data-delay="18500">▸ concat → <span class="token-string">dist/demo-rich.mp4</span> <span class="ok">✓</span></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 4. DASHBOARD ========== -->
+      <section class="slide slide-dashboard" data-page-id="dashboard" data-duration="45000">
+        <div class="slide-shell dashboard-shell">
+          <div class="dashboard-header">
+            <div>
+              <p class="eyebrow reveal" data-delay="0">04 · DASHBOARD</p>
+              <h2 class="reveal" data-delay="200">Export Pipeline Metrics</h2>
+            </div>
+            <div class="live-pill reveal" data-delay="400"><span class="pulse-dot"></span> LIVE · 2026-04-21</div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-tile reveal" data-delay="600" data-kpi="0">
+              <p class="kpi-label">REQ / SEC</p>
+              <p class="kpi-value" data-counter data-target="4821" data-start="1200">0</p>
+              <p class="kpi-trend up">▲ 12.4%</p>
+            </div>
+            <div class="kpi-tile reveal" data-delay="700" data-kpi="1">
+              <p class="kpi-label">SESSIONS</p>
+              <p class="kpi-value" data-counter data-target="27843" data-start="1300">0</p>
+              <p class="kpi-trend up">▲ 6.1%</p>
+            </div>
+            <div class="kpi-tile reveal" data-delay="800" data-kpi="2">
+              <p class="kpi-label">COVERAGE</p>
+              <p class="kpi-value" data-counter data-target="94" data-start="1400" data-suffix="%">0</p>
+              <p class="kpi-trend up">▲ 2.3%</p>
+            </div>
+            <div class="kpi-tile reveal" data-delay="900" data-kpi="3">
+              <p class="kpi-label">P99 LATENCY</p>
+              <p class="kpi-value" data-counter data-target="182" data-start="1500" data-suffix="ms">0</p>
+              <p class="kpi-trend down">▼ 8.2%</p>
+            </div>
+            <div class="kpi-tile reveal" data-delay="1000" data-kpi="4">
+              <p class="kpi-label">ERROR RATE</p>
+              <p class="kpi-value" data-counter data-target="3" data-start="1600" data-suffix="‰">0</p>
+              <p class="kpi-trend down">▼ 34%</p>
+            </div>
+            <div class="kpi-tile reveal" data-delay="1100" data-kpi="5">
+              <p class="kpi-label">UPTIME</p>
+              <p class="kpi-value">99.99<span class="kpi-suffix">%</span></p>
+              <p class="kpi-trend up">▲ 0.02%</p>
+            </div>
+            <div class="kpi-tile reveal" data-delay="1200" data-kpi="6">
+              <p class="kpi-label">THROUGHPUT</p>
+              <p class="kpi-value" data-counter data-target="8412" data-start="1800" data-suffix="/s">0</p>
+              <p class="kpi-trend up">▲ 4.8%</p>
+            </div>
+            <div class="kpi-tile reveal" data-delay="1300" data-kpi="7">
+              <p class="kpi-label">QUEUE DEPTH</p>
+              <p class="kpi-value" data-counter data-target="21" data-start="1900">0</p>
+              <p class="kpi-trend down">▼ 18%</p>
+            </div>
+          </div>
+          <div class="dashboard-charts">
+            <div class="chart-card wide reveal" data-delay="1600">
+              <div class="chart-card-head">
+                <p class="chart-label">Throughput · rolling 30 min</p>
+                <p class="chart-sublabel">req · per second</p>
+              </div>
+              <svg viewBox="0 0 520 180" class="line-chart" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="lineFill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#7de0ff" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="#7de0ff" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path class="line-path-bg" d="M 0,150 L 40,130 L 80,140 L 120,90 L 160,110 L 200,70 L 240,85 L 280,50 L 320,65 L 360,32 L 400,48 L 440,28 L 480,40 L 520,20" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+                <path class="line-path" d="M 0,150 L 40,130 L 80,140 L 120,90 L 160,110 L 200,70 L 240,85 L 280,50 L 320,65 L 360,32 L 400,48 L 440,28 L 480,40 L 520,20" fill="none" stroke="#7de0ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="line-fill" d="M 0,150 L 40,130 L 80,140 L 120,90 L 160,110 L 200,70 L 240,85 L 280,50 L 320,65 L 360,32 L 400,48 L 440,28 L 480,40 L 520,20 L 520,180 L 0,180 Z" fill="url(#lineFill)" opacity="0" />
+              </svg>
+            </div>
+            <div class="chart-card reveal" data-delay="1800">
+              <p class="chart-label">Sessions by hour</p>
+              <div class="bars">
+                <span class="bar" style="--h: 36%"></span>
+                <span class="bar" style="--h: 58%"></span>
+                <span class="bar" style="--h: 44%"></span>
+                <span class="bar" style="--h: 82%"></span>
+                <span class="bar" style="--h: 68%"></span>
+                <span class="bar" style="--h: 92%"></span>
+                <span class="bar" style="--h: 74%"></span>
+                <span class="bar" style="--h: 54%"></span>
+              </div>
+            </div>
+            <div class="chart-card reveal" data-delay="2000">
+              <p class="chart-label">Coverage</p>
+              <svg viewBox="0 0 140 140" class="ring-chart">
+                <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10" />
+                <circle class="ring-arc" cx="70" cy="70" r="58" fill="none" stroke="#fdd188" stroke-width="10" stroke-linecap="round" transform="rotate(-90 70 70)" />
+              </svg>
+              <p class="ring-caption">94% <span class="ring-sub">branches</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 5. ARTICLE ========== -->
+      <section class="slide slide-article" data-page-id="article" data-duration="50000">
+        <div class="slide-shell article-shell">
+          <p class="eyebrow reveal" data-delay="0">05 · ARTICLE · 4 MIN READ</p>
+          <h2 class="article-title reveal" data-delay="300">Why Segmented Capture Beats Monolithic Recording</h2>
+          <p class="article-meta reveal" data-delay="600">By Engineering · April 2026 · 1,284 words</p>
+          <div class="article-columns">
+            <div class="col">
+              <p class="body reveal" data-delay="1200">
+                <span class="dropcap">T</span>raditional screen recording couples capture tightly to
+                playback. You press record, the entire animation runs, and you hope nothing drops.
+                When something does go wrong — a late paint, a garbage collection pause, a missed
+                compositor tick — the whole take is contaminated and usually unrecoverable.
+              </p>
+              <p class="body reveal" data-delay="1800">
+                Segmented capture breaks the recording into <em>page-scoped units</em>. Each unit
+                gets an independent frame directory, an independent MP4, and independent
+                observability. A failure in one unit is localized, debuggable, and retryable
+                without re-recording the other nineteen minutes of content.
+              </p>
+              <blockquote class="pull-quote reveal" data-delay="2600">
+                "The boundary is the page. The contract is hook-driven. The artifact is
+                reproducible."
+              </blockquote>
+              <p class="body reveal" data-delay="3400">
+                The contract is spelled out in four events. <code>export:start</code> opens the
+                session. <code>page:enter</code> and <code>page:leave</code> define a segment
+                pair. <code>export:end</code> closes the session and signals that no more
+                segments are coming. A state machine validates every transition.
+              </p>
+            </div>
+            <div class="col">
+              <p class="body reveal" data-delay="4200">
+                Chromium's CDP screencast gives us a real-time frame stream. We ack each frame
+                so the browser never stalls on a full buffer, then down-sample by timestamp to
+                the requested output framerate. When a page's duration requires more frames
+                than the compositor emitted, we pad with a duplicate of the last observed
+                frame — not ideal, but predictable.
+              </p>
+              <p class="body reveal" data-delay="5000">
+                <strong>The encoder layer is dumb on purpose.</strong> It speaks in PNG frame
+                directories and MP4 files. It doesn't understand pages, animations, or timing.
+                All domain knowledge lives in the recorder and controller. This means swapping
+                libx264 for AV1 is a parameter change, not a rewrite.
+              </p>
+              <p class="body reveal" data-delay="5800">
+                Final concatenation is a simple re-encode against the same libx264 profile so
+                segment boundaries never expose SPS/PPS differences. <code>-c copy</code> is
+                fast and appealing, but the gap at scene joins is the first thing a viewer
+                notices — correctness over cleverness.
+              </p>
+              <p class="footnote reveal" data-delay="6800">
+                ¹ Peak disk during recording scales with segment count × duration × fps × pixel
+                density. For a ten-minute render at 1280×720@30, expect 6–10 GB of intermediate
+                PNGs before cleanup.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 6. TIMELINE ========== -->
+      <section class="slide slide-timeline" data-page-id="timeline" data-duration="35000">
+        <div class="slide-shell">
+          <p class="eyebrow reveal" data-delay="0">06 · TIMELINE</p>
+          <h2 class="reveal" data-delay="200">Project Milestones · 2020 → 2026</h2>
+          <div class="timeline">
+            <svg class="timeline-svg" viewBox="0 0 1000 200" preserveAspectRatio="none">
+              <line class="timeline-axis" x1="40" y1="100" x2="960" y2="100" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
+              <line class="timeline-progress" x1="40" y1="100" x2="960" y2="100" stroke="#7de0ff" stroke-width="3" stroke-linecap="round" />
+              <circle class="tl-dot" cx="100" cy="100" r="9" fill="#7de0ff" />
+              <circle class="tl-dot" cx="240" cy="100" r="9" fill="#fdd188" />
+              <circle class="tl-dot" cx="400" cy="100" r="9" fill="#ff8c72" />
+              <circle class="tl-dot" cx="560" cy="100" r="9" fill="#c4ffa8" />
+              <circle class="tl-dot" cx="720" cy="100" r="9" fill="#d9b3ff" />
+              <circle class="tl-dot" cx="880" cy="100" r="9" fill="#ff6bd6" />
+            </svg>
+            <div class="timeline-labels">
+              <div class="tl-entry reveal" data-delay="1800" style="--x: 100px">
+                <p class="tl-year">2020</p>
+                <p class="tl-title">Concept</p>
+                <p class="tl-note">First sketch of segment contract.</p>
+              </div>
+              <div class="tl-entry reveal" data-delay="2600" style="--x: 240px">
+                <p class="tl-year">2021</p>
+                <p class="tl-title">Prototype</p>
+                <p class="tl-note">Playwright + file:// capture.</p>
+              </div>
+              <div class="tl-entry reveal" data-delay="3400" style="--x: 400px">
+                <p class="tl-year">2022</p>
+                <p class="tl-title">CDP Switch</p>
+                <p class="tl-note">Real-time frame stream.</p>
+              </div>
+              <div class="tl-entry reveal" data-delay="4200" style="--x: 560px">
+                <p class="tl-year">2023</p>
+                <p class="tl-title">Hook Protocol</p>
+                <p class="tl-note">page:enter / page:leave.</p>
+              </div>
+              <div class="tl-entry reveal" data-delay="5000" style="--x: 720px">
+                <p class="tl-year">2024</p>
+                <p class="tl-title">FFmpeg Pipeline</p>
+                <p class="tl-note">Per-segment encode + concat.</p>
+              </div>
+              <div class="tl-entry reveal" data-delay="5800" style="--x: 880px">
+                <p class="tl-year">2026</p>
+                <p class="tl-title">10-min Deck</p>
+                <p class="tl-note">16-scene stress test.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 7. MOTION ========== -->
+      <section class="slide slide-motion" data-page-id="motion" data-duration="40000">
+        <div class="slide-shell motion-shell">
+          <div class="motion-header">
+            <p class="eyebrow">07 · MOTION</p>
+            <h2>Compositor Stress · 40 seconds</h2>
+          </div>
+          <div class="motion-stage">
+            <div class="orbit">
+              <div class="orbit-dot dot-a"></div>
+              <div class="orbit-dot dot-b"></div>
+              <div class="orbit-dot dot-c"></div>
+              <div class="ripple r1"></div>
+              <div class="ripple r2"></div>
+              <div class="ripple r3"></div>
+            </div>
+            <div class="bouncer-column">
+              <div class="bouncer b1"></div>
+              <div class="bouncer b2"></div>
+              <div class="bouncer b3"></div>
+              <div class="bouncer b4"></div>
+              <div class="bouncer b5"></div>
+              <div class="bouncer b6"></div>
+              <div class="bouncer b7"></div>
+            </div>
+          </div>
+          <div class="particle-layer">
+            <span class="particle p1"></span>
+            <span class="particle p2"></span>
+            <span class="particle p3"></span>
+            <span class="particle p4"></span>
+            <span class="particle p5"></span>
+            <span class="particle p6"></span>
+            <span class="particle p7"></span>
+            <span class="particle p8"></span>
+            <span class="particle p9"></span>
+            <span class="particle p10"></span>
+            <span class="particle p11"></span>
+            <span class="particle p12"></span>
+          </div>
+          <div class="shimmer-bar">
+            <span class="shimmer-fill"></span>
+          </div>
+          <p class="caption">orbit · bouncer · particle layer · shimmer — four independent pacing clocks</p>
+        </div>
+      </section>
+
+      <!-- ========== 8. PATTERN ========== -->
+      <section class="slide slide-pattern" data-page-id="pattern" data-duration="30000">
+        <div class="slide-shell pattern-shell">
+          <div class="motion-header">
+            <p class="eyebrow">08 · PATTERN</p>
+            <h2>48-Cell Morph</h2>
+          </div>
+          <div class="pattern-grid pattern-grid-48">
+            <!-- 48 cells (8x6) -->
+            <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+          </div>
+          <p class="caption">dot → circle → square → hex — 48 simultaneous keyframe clocks</p>
+        </div>
+      </section>
+
+      <!-- ========== 9. COLOR ========== -->
+      <section class="slide slide-color" data-page-id="color" data-duration="30000">
+        <div class="slide-shell color-shell">
+          <div class="motion-header">
+            <p class="eyebrow">09 · COLOR</p>
+            <h2>Spectrum &amp; bt709 Fidelity</h2>
+          </div>
+          <div class="color-stage">
+            <div class="color-wheel">
+              <div class="color-wheel-ring"></div>
+              <div class="color-wheel-hub"></div>
+            </div>
+            <div class="color-right">
+              <div class="spectrum-bar"></div>
+              <div class="palette">
+                <span class="swatch" style="--c:#ff4d6d"></span>
+                <span class="swatch" style="--c:#ff8c42"></span>
+                <span class="swatch" style="--c:#fdd188"></span>
+                <span class="swatch" style="--c:#c4ffa8"></span>
+                <span class="swatch" style="--c:#7de0ff"></span>
+                <span class="swatch" style="--c:#5b8cff"></span>
+                <span class="swatch" style="--c:#b26bff"></span>
+                <span class="swatch" style="--c:#ff6bd6"></span>
+              </div>
+              <div class="hsl-row">
+                <span class="hsl-chip" style="--c:hsl(0 85% 55%)">#ff4d4d</span>
+                <span class="hsl-chip" style="--c:hsl(45 90% 60%)">#fdd188</span>
+                <span class="hsl-chip" style="--c:hsl(140 60% 60%)">#6ac981</span>
+                <span class="hsl-chip" style="--c:hsl(195 90% 70%)">#7de0ff</span>
+                <span class="hsl-chip" style="--c:hsl(265 80% 70%)">#b287ff</span>
+                <span class="hsl-chip" style="--c:hsl(330 85% 65%)">#ff6ba9</span>
+              </div>
+              <p class="caption-small">
+                Gradients + pure-color swatches are the cruelest test for CRF quantization —
+                banding and clipping show up first here.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 10. GALLERY ========== -->
+      <section class="slide slide-gallery" data-page-id="gallery" data-duration="55000">
+        <div class="slide-shell gallery-shell">
+          <div class="motion-header">
+            <p class="eyebrow">10 · GALLERY</p>
+            <h2>Scene &amp; Depth</h2>
+          </div>
+          <div class="gallery-grid gallery-grid-6">
+            <div class="photo-card pc1"><div class="photo-fill"></div><div class="photo-meta"><p>Harbor · dawn</p><span>01 / 06</span></div></div>
+            <div class="photo-card pc2"><div class="photo-fill"></div><div class="photo-meta"><p>Forest · fog</p><span>02 / 06</span></div></div>
+            <div class="photo-card pc3"><div class="photo-fill"></div><div class="photo-meta"><p>Desert · dusk</p><span>03 / 06</span></div></div>
+            <div class="photo-card pc4"><div class="photo-fill"></div><div class="photo-meta"><p>Aurora · north</p><span>04 / 06</span></div></div>
+            <div class="photo-card pc5"><div class="photo-fill"></div><div class="photo-meta"><p>Reef · noon</p><span>05 / 06</span></div></div>
+            <div class="photo-card pc6"><div class="photo-fill"></div><div class="photo-meta"><p>Volcano · night</p><span>06 / 06</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 11. CHAT ========== -->
+      <section class="slide slide-chat" data-page-id="chat" data-duration="50000">
+        <div class="slide-shell chat-shell">
+          <p class="eyebrow reveal" data-delay="0">11 · CHAT INTERFACE</p>
+          <div class="chat-header reveal" data-delay="200">
+            <div class="avatar">E</div>
+            <div>
+              <p class="chat-name">Engineering · #rendering</p>
+              <p class="chat-status"><span class="online-dot"></span> 4 active</p>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="msg them reveal" data-delay="1000"><p>Anyone know why segment-3 drops its last frame?</p></div>
+            <div class="msg them reveal" data-delay="1400"><p>It happens every time ⚠️</p></div>
+            <div class="typing reveal" data-delay="2400"><span></span><span></span><span></span></div>
+            <div class="msg me reveal" data-delay="3400"><p>Looking now. Probably the pad-to-elapsed thing.</p></div>
+            <div class="msg me reveal" data-delay="4200"><p>closeSegment reads frameIndex after writeQueue drains ✓</p></div>
+            <div class="msg them reveal" data-delay="5200"><p>So last frame freezes for ~100ms? 🤔</p></div>
+            <div class="msg me reveal" data-delay="6000"><p>Yeah. We'd need per-frame duration in the concat demuxer to fix.</p></div>
+            <div class="msg them reveal" data-delay="7200"><p>Worth it?</p></div>
+            <div class="msg me reveal" data-delay="7800"><p>For 30fps output, &lt;100ms pad is ~3 frames. Not urgent.</p></div>
+            <div class="msg me reveal" data-delay="8800"><p>Ship it 🚀</p></div>
+            <div class="msg them reveal" data-delay="9600"><p>+1</p></div>
+            <div class="msg them reveal" data-delay="10000"><p>Adding to followups 📝</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 12. TABLE ========== -->
+      <section class="slide slide-table" data-page-id="table" data-duration="45000">
+        <div class="slide-shell">
+          <p class="eyebrow reveal" data-delay="0">12 · TABLE</p>
+          <h2 class="reveal" data-delay="200">Segment Performance Report</h2>
+          <table class="data-table reveal" data-delay="800">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Page ID</th>
+                <th class="num">Frames</th>
+                <th class="num">Size</th>
+                <th class="num">Encode</th>
+                <th>Trend</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-row="0"><td>00</td><td>title</td><td class="num">300</td><td class="num">12.1 MB</td><td class="num">1.8s</td><td><svg class="spark" viewBox="0 0 60 20"><polyline points="0,14 12,10 24,12 36,6 48,8 60,4" fill="none" stroke="#7de0ff" stroke-width="1.5" /></svg></td></tr>
+              <tr data-row="1"><td>01</td><td>agenda</td><td class="num">600</td><td class="num">18.4 MB</td><td class="num">2.9s</td><td><svg class="spark" viewBox="0 0 60 20"><polyline points="0,10 12,12 24,8 36,10 48,6 60,7" fill="none" stroke="#7de0ff" stroke-width="1.5" /></svg></td></tr>
+              <tr data-row="2"><td>02</td><td>code</td><td class="num">1200</td><td class="num">40.2 MB</td><td class="num">5.3s</td><td><svg class="spark" viewBox="0 0 60 20"><polyline points="0,16 12,14 24,10 36,8 48,5 60,3" fill="none" stroke="#c4ffa8" stroke-width="1.5" /></svg></td></tr>
+              <tr data-row="3"><td>03</td><td>dashboard</td><td class="num">1350</td><td class="num">48.7 MB</td><td class="num">6.1s</td><td><svg class="spark" viewBox="0 0 60 20"><polyline points="0,12 12,8 24,14 36,6 48,10 60,4" fill="none" stroke="#fdd188" stroke-width="1.5" /></svg></td></tr>
+              <tr data-row="4"><td>04</td><td>article</td><td class="num">1500</td><td class="num">52.9 MB</td><td class="num">6.8s</td><td><svg class="spark" viewBox="0 0 60 20"><polyline points="0,8 12,8 24,9 36,8 48,8 60,9" fill="none" stroke="rgba(238,245,251,0.5)" stroke-width="1.5" /></svg></td></tr>
+              <tr data-row="5"><td>05</td><td>timeline</td><td class="num">1050</td><td class="num">34.1 MB</td><td class="num">4.4s</td><td><svg class="spark" viewBox="0 0 60 20"><polyline points="0,18 12,14 24,10 36,7 48,5 60,2" fill="none" stroke="#c4ffa8" stroke-width="1.5" /></svg></td></tr>
+              <tr data-row="6"><td>06</td><td>motion</td><td class="num">1200</td><td class="num">68.5 MB</td><td class="num">9.2s</td><td><svg class="spark" viewBox="0 0 60 20"><polyline points="0,10 12,4 24,12 36,3 48,9 60,2" fill="none" stroke="#ff9aa8" stroke-width="1.5" /></svg></td></tr>
+              <tr data-row="7"><td>07</td><td>pattern</td><td class="num">900</td><td class="num">44.0 MB</td><td class="num">5.8s</td><td><svg class="spark" viewBox="0 0 60 20"><polyline points="0,14 12,8 24,14 36,8 48,14 60,8" fill="none" stroke="#d9b3ff" stroke-width="1.5" /></svg></td></tr>
+              <tr data-row="8"><td>08</td><td>color</td><td class="num">900</td><td class="num">38.2 MB</td><td class="num">4.9s</td><td><svg class="spark" viewBox="0 0 60 20"><polyline points="0,12 12,10 24,8 36,6 48,5 60,3" fill="none" stroke="#7de0ff" stroke-width="1.5" /></svg></td></tr>
+              <tr data-row="9"><td>09</td><td>gallery</td><td class="num">1650</td><td class="num">82.4 MB</td><td class="num">10.7s</td><td><svg class="spark" viewBox="0 0 60 20"><polyline points="0,8 12,12 24,6 36,10 48,4 60,8" fill="none" stroke="#fdd188" stroke-width="1.5" /></svg></td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td></td>
+                <td>10 segments</td>
+                <td class="num">10,650</td>
+                <td class="num">439.5 MB</td>
+                <td class="num">57.9s</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========== 13. INFOGRAPHIC ========== -->
+      <section class="slide slide-infographic" data-page-id="infographic" data-duration="50000">
+        <div class="slide-shell">
+          <p class="eyebrow reveal" data-delay="0">13 · INFOGRAPHIC</p>
+          <h2 class="reveal" data-delay="200">By the Numbers</h2>
+          <div class="info-stage">
+            <div class="info-center">
+              <p class="info-big" data-counter data-target="2400000" data-start="1200" data-format="compact">0</p>
+              <p class="info-big-label">total frames rendered</p>
+            </div>
+            <svg class="info-connectors" viewBox="0 0 800 500" preserveAspectRatio="none">
+              <line class="connector c1" x1="400" y1="250" x2="120" y2="120" stroke="#7de0ff" stroke-width="1.5" stroke-dasharray="4 6" />
+              <line class="connector c2" x1="400" y1="250" x2="680" y2="120" stroke="#fdd188" stroke-width="1.5" stroke-dasharray="4 6" />
+              <line class="connector c3" x1="400" y1="250" x2="90" y2="280" stroke="#c4ffa8" stroke-width="1.5" stroke-dasharray="4 6" />
+              <line class="connector c4" x1="400" y1="250" x2="710" y2="280" stroke="#ff9aa8" stroke-width="1.5" stroke-dasharray="4 6" />
+              <line class="connector c5" x1="400" y1="250" x2="180" y2="440" stroke="#d9b3ff" stroke-width="1.5" stroke-dasharray="4 6" />
+              <line class="connector c6" x1="400" y1="250" x2="620" y2="440" stroke="#ff6bd6" stroke-width="1.5" stroke-dasharray="4 6" />
+            </svg>
+            <div class="info-sat s1 reveal" data-delay="2600"><p class="sat-num">82k</p><p class="sat-lbl">avg frames / segment</p></div>
+            <div class="info-sat s2 reveal" data-delay="3000"><p class="sat-num">30fps</p><p class="sat-lbl">output framerate</p></div>
+            <div class="info-sat s3 reveal" data-delay="3400"><p class="sat-num">bt709</p><p class="sat-lbl">color space</p></div>
+            <div class="info-sat s4 reveal" data-delay="3800"><p class="sat-num">CRF 18</p><p class="sat-lbl">quality target</p></div>
+            <div class="info-sat s5 reveal" data-delay="4200"><p class="sat-num">95%</p><p class="sat-lbl">skip block rate</p></div>
+            <div class="info-sat s6 reveal" data-delay="4600"><p class="sat-num">h264</p><p class="sat-lbl">codec · high profile</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 14. COMPARISON ========== -->
+      <section class="slide slide-compare" data-page-id="comparison" data-duration="50000">
+        <div class="slide-shell">
+          <p class="eyebrow reveal" data-delay="0">14 · BEFORE / AFTER</p>
+          <h2 class="reveal" data-delay="200">Quality Delta · CRF 23 → CRF 18</h2>
+          <div class="compare-stage reveal" data-delay="800">
+            <div class="compare-before">
+              <p class="compare-label">BEFORE · crf 23 · tune default</p>
+              <div class="compare-art art-before">
+                <p class="art-big">crisp text?</p>
+                <p class="art-line">• fine strokes get quantized into blocks</p>
+                <p class="art-line">• gradients show visible banding</p>
+                <p class="art-line">• chroma subsampling smears edges</p>
+              </div>
+            </div>
+            <div class="compare-after">
+              <p class="compare-label">AFTER · crf 18 · tune animation · bt709</p>
+              <div class="compare-art art-after">
+                <p class="art-big">crisp text ✓</p>
+                <p class="art-line">• 2.5 px strokes stay sharp</p>
+                <p class="art-line">• gradients smooth end-to-end</p>
+                <p class="art-line">• color-managed across players</p>
+              </div>
+            </div>
+            <div class="compare-divider">
+              <div class="divider-line"></div>
+              <div class="divider-handle">◀ ▶</div>
+            </div>
+          </div>
+          <div class="compare-metrics">
+            <div class="metric reveal" data-delay="3000"><p class="m-label">PSNR</p><p class="m-value">+3.6 dB</p></div>
+            <div class="metric reveal" data-delay="3200"><p class="m-label">SSIM</p><p class="m-value">+0.018</p></div>
+            <div class="metric reveal" data-delay="3400"><p class="m-label">Size</p><p class="m-value">+22%</p></div>
+            <div class="metric reveal" data-delay="3600"><p class="m-label">Time</p><p class="m-value">+14%</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 15. STATS FLIP ========== -->
+      <section class="slide slide-stats" data-page-id="stats-flip" data-duration="25000">
+        <div class="slide-shell stats-shell">
+          <p class="eyebrow reveal" data-delay="0">15 · NUMBERS</p>
+          <h2 class="reveal" data-delay="200">Split-flap Counters</h2>
+          <div class="flip-row">
+            <div class="flip-group">
+              <div class="flip-digit"><div class="flip-reel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div></div>
+              <div class="flip-digit"><div class="flip-reel r2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div></div>
+              <div class="flip-digit"><div class="flip-reel r3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div></div>
+              <div class="flip-digit"><div class="flip-reel r4"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div></div>
+              <div class="flip-digit"><div class="flip-reel r5"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div></div>
+              <p class="flip-label">FRAMES TOTAL</p>
+            </div>
+            <div class="flip-group">
+              <div class="flip-digit"><div class="flip-reel r2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div></div>
+              <div class="flip-digit"><div class="flip-reel r3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div></div>
+              <div class="flip-digit"><div class="flip-reel r4"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div></div>
+              <p class="flip-label">MB OUTPUT</p>
+            </div>
+            <div class="flip-group">
+              <div class="flip-digit"><div class="flip-reel r5"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div></div>
+              <div class="flip-digit"><div class="flip-reel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div></div>
+              <p class="flip-label">SECONDS</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 16. PART 2 INTRO ========== -->
+      <section class="slide slide-intermission" data-page-id="part-2-intro" data-duration="30000">
+        <div class="backdrop-aurora backdrop-cool"></div>
+        <div class="slide-shell intermission-shell">
+          <p class="eyebrow reveal" data-delay="0">16 · INTERMISSION</p>
+          <h1 class="gradient-text reveal" data-delay="300">Part Two — Richer Scenes</h1>
+          <p class="lede reveal" data-delay="900">16 more scenarios, 20 more minutes. Brace for maps, graphs, boards, and charts.</p>
+          <div class="preview-grid">
+            <span class="preview-chip reveal" data-delay="1600">17 Loading states</span>
+            <span class="preview-chip reveal" data-delay="1750">18 Keyboard</span>
+            <span class="preview-chip reveal" data-delay="1900">19 World map</span>
+            <span class="preview-chip reveal" data-delay="2050">20 Waveform</span>
+            <span class="preview-chip reveal" data-delay="2200">21 Network</span>
+            <span class="preview-chip reveal" data-delay="2350">22 Calendar</span>
+            <span class="preview-chip reveal" data-delay="2500">23 Form wizard</span>
+            <span class="preview-chip reveal" data-delay="2650">24 Media player</span>
+            <span class="preview-chip reveal" data-delay="2800">25 Pricing</span>
+            <span class="preview-chip reveal" data-delay="2950">26 Testimonials</span>
+            <span class="preview-chip reveal" data-delay="3100">27 FAQ</span>
+            <span class="preview-chip reveal" data-delay="3250">28 Git diff</span>
+            <span class="preview-chip reveal" data-delay="3400">29 Kanban</span>
+            <span class="preview-chip reveal" data-delay="3550">30 Stock chart</span>
+            <span class="preview-chip reveal" data-delay="3700">31 Weather</span>
+            <span class="preview-chip reveal" data-delay="3850">32 Fin</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 17. LOADING ========== -->
+      <section class="slide slide-progress" data-page-id="progress" data-duration="70000">
+        <div class="slide-shell progress-shell">
+          <p class="eyebrow reveal" data-delay="0">17 · LOADING</p>
+          <h2 class="reveal" data-delay="200">Progress &amp; Skeletons</h2>
+          <div class="progress-grid">
+            <div class="progress-row reveal" data-delay="700">
+              <span class="progress-label">Bundling assets</span>
+              <div class="progress-bar"><span class="progress-fill" style="--target:84%; --begin:1000ms"></span></div>
+              <span class="progress-pct" data-counter data-target="84" data-start="1000" data-suffix="%">0%</span>
+            </div>
+            <div class="progress-row reveal" data-delay="1400">
+              <span class="progress-label">Encoding segments</span>
+              <div class="progress-bar"><span class="progress-fill" style="--target:67%; --begin:1700ms"></span></div>
+              <span class="progress-pct" data-counter data-target="67" data-start="1700" data-suffix="%">0%</span>
+            </div>
+            <div class="progress-row reveal" data-delay="2100">
+              <span class="progress-label">Uploading artifacts</span>
+              <div class="progress-bar"><span class="progress-fill" style="--target:42%; --begin:2400ms"></span></div>
+              <span class="progress-pct" data-counter data-target="42" data-start="2400" data-suffix="%">0%</span>
+            </div>
+            <div class="progress-row reveal" data-delay="2800">
+              <span class="progress-label">Verifying checksum</span>
+              <div class="progress-bar"><span class="progress-fill" style="--target:96%; --begin:3100ms"></span></div>
+              <span class="progress-pct" data-counter data-target="96" data-start="3100" data-suffix="%">0%</span>
+            </div>
+          </div>
+          <div class="spinner-row">
+            <div class="spinner s-arc reveal" data-delay="4200"></div>
+            <div class="spinner s-dots reveal" data-delay="4400">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="spinner s-pulse reveal" data-delay="4600"></div>
+          </div>
+          <div class="skeleton-card reveal" data-delay="5200">
+            <div class="skeleton-line w-80"></div>
+            <div class="skeleton-line w-60"></div>
+            <div class="skeleton-line w-90"></div>
+            <div class="skeleton-line w-50"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 18. KEYBOARD ========== -->
+      <section class="slide slide-keyboard" data-page-id="keyboard" data-duration="65000">
+        <div class="slide-shell keyboard-shell">
+          <p class="eyebrow reveal" data-delay="0">18 · SHORTCUTS</p>
+          <h2 class="reveal" data-delay="200">Keyboard is command</h2>
+          <div class="keyboard-stage reveal" data-delay="700">
+            <div class="kb-row">
+              <span class="kb-key" data-key="q">Q</span><span class="kb-key" data-key="w">W</span><span class="kb-key" data-key="e">E</span><span class="kb-key" data-key="r">R</span><span class="kb-key" data-key="t">T</span><span class="kb-key" data-key="y">Y</span><span class="kb-key" data-key="u">U</span><span class="kb-key" data-key="i">I</span><span class="kb-key" data-key="o">O</span><span class="kb-key" data-key="p">P</span>
+            </div>
+            <div class="kb-row">
+              <span class="kb-key" data-key="a">A</span><span class="kb-key" data-key="s">S</span><span class="kb-key" data-key="d">D</span><span class="kb-key" data-key="f">F</span><span class="kb-key" data-key="g">G</span><span class="kb-key" data-key="h">H</span><span class="kb-key" data-key="j">J</span><span class="kb-key" data-key="k">K</span><span class="kb-key" data-key="l">L</span>
+            </div>
+            <div class="kb-row">
+              <span class="kb-key wide" data-key="shift">Shift</span><span class="kb-key" data-key="z">Z</span><span class="kb-key" data-key="x">X</span><span class="kb-key" data-key="c">C</span><span class="kb-key" data-key="v">V</span><span class="kb-key" data-key="b">B</span><span class="kb-key" data-key="n">N</span><span class="kb-key" data-key="m">M</span>
+            </div>
+            <div class="kb-row">
+              <span class="kb-key" data-key="ctrl">Ctrl</span><span class="kb-key" data-key="alt">Alt</span><span class="kb-key" data-key="meta">Meta</span><span class="kb-key space" data-key="space">Space</span><span class="kb-key" data-key="enter">↵</span>
+            </div>
+          </div>
+          <ul class="kb-caption-list">
+            <li class="kb-caption reveal" data-delay="4200"><span class="kb-combo">Meta</span><span class="plus">+</span><span class="kb-combo">K</span><span class="kb-text">Command palette</span></li>
+            <li class="kb-caption reveal" data-delay="4900"><span class="kb-combo">Ctrl</span><span class="plus">+</span><span class="kb-combo">/</span><span class="kb-text">Toggle comments</span></li>
+            <li class="kb-caption reveal" data-delay="5600"><span class="kb-combo">Shift</span><span class="plus">+</span><span class="kb-combo">Alt</span><span class="plus">+</span><span class="kb-combo">F</span><span class="kb-text">Format file</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ========== 19. WORLDMAP ========== -->
+      <section class="slide slide-worldmap" data-page-id="worldmap" data-duration="80000">
+        <div class="slide-shell worldmap-shell">
+          <p class="eyebrow reveal" data-delay="0">19 · GLOBAL</p>
+          <h2 class="reveal" data-delay="200">Realtime Reach</h2>
+          <div class="worldmap-stage reveal" data-delay="700">
+            <svg viewBox="0 0 800 400" class="worldmap-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <radialGradient id="pingGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#80ffea" stop-opacity="0.8"/>
+                  <stop offset="100%" stop-color="#80ffea" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g class="wm-continents">
+                <path d="M100 120 Q140 90 180 100 Q220 90 240 120 Q260 160 230 200 Q190 220 150 210 Q110 200 100 170 Z" />
+                <path d="M360 90 Q420 70 480 85 Q540 95 560 130 Q550 180 510 210 Q450 230 400 210 Q360 180 360 130 Z" />
+                <path d="M600 100 Q660 90 700 110 Q720 140 710 180 Q680 210 640 210 Q600 200 600 160 Z" />
+                <path d="M260 240 Q300 230 340 250 Q360 290 340 330 Q310 360 270 340 Q250 300 260 260 Z" />
+                <path d="M420 270 Q480 270 510 310 Q500 350 460 360 Q410 360 400 320 Z" />
+                <path d="M640 270 Q690 270 720 300 Q710 340 670 350 Q630 340 630 300 Z" />
+              </g>
+              <g class="wm-pings">
+                <circle cx="180" cy="140" r="3" class="wm-dot" style="--begin:1200ms"/>
+                <circle cx="420" cy="130" r="3" class="wm-dot" style="--begin:1600ms"/>
+                <circle cx="470" cy="180" r="3" class="wm-dot" style="--begin:2000ms"/>
+                <circle cx="640" cy="150" r="3" class="wm-dot" style="--begin:2400ms"/>
+                <circle cx="690" cy="140" r="3" class="wm-dot" style="--begin:2800ms"/>
+                <circle cx="300" cy="290" r="3" class="wm-dot" style="--begin:3200ms"/>
+                <circle cx="460" cy="320" r="3" class="wm-dot" style="--begin:3600ms"/>
+                <circle cx="680" cy="310" r="3" class="wm-dot" style="--begin:4000ms"/>
+                <circle cx="180" cy="140" r="30" class="wm-ping" style="--begin:1200ms"/>
+                <circle cx="420" cy="130" r="30" class="wm-ping" style="--begin:1600ms"/>
+                <circle cx="470" cy="180" r="30" class="wm-ping" style="--begin:2000ms"/>
+                <circle cx="640" cy="150" r="30" class="wm-ping" style="--begin:2400ms"/>
+                <circle cx="690" cy="140" r="30" class="wm-ping" style="--begin:2800ms"/>
+                <circle cx="300" cy="290" r="30" class="wm-ping" style="--begin:3200ms"/>
+                <circle cx="460" cy="320" r="30" class="wm-ping" style="--begin:3600ms"/>
+                <circle cx="680" cy="310" r="30" class="wm-ping" style="--begin:4000ms"/>
+              </g>
+              <g class="wm-arcs">
+                <path class="wm-arc" d="M180 140 Q300 40 420 130" style="--begin:5000ms" />
+                <path class="wm-arc" d="M420 130 Q530 60 640 150" style="--begin:5600ms" />
+                <path class="wm-arc" d="M470 180 Q380 110 300 290" style="--begin:6200ms" />
+                <path class="wm-arc" d="M640 150 Q600 230 460 320" style="--begin:6800ms" />
+                <path class="wm-arc" d="M180 140 Q230 230 300 290" style="--begin:7400ms" />
+              </g>
+            </svg>
+          </div>
+          <div class="wm-legend-row">
+            <span class="wm-legend reveal" data-delay="8500"><span class="wm-swatch s-emerald"></span>active</span>
+            <span class="wm-legend reveal" data-delay="8800"><span class="wm-swatch s-gold"></span>peak</span>
+            <span class="wm-legend reveal" data-delay="9100"><span class="wm-swatch s-rose"></span>latency</span>
+            <span class="wm-legend reveal" data-delay="9400"><span class="wm-swatch s-lilac"></span>sync</span>
+          </div>
+          <div class="wm-stats-row">
+            <div class="wm-stat reveal" data-delay="10200"><span class="wm-num" data-counter data-target="248" data-start="10500" data-suffix="">0</span><span class="wm-hint">regions</span></div>
+            <div class="wm-stat reveal" data-delay="10400"><span class="wm-num" data-counter data-target="14200" data-start="10700" data-suffix="">0</span><span class="wm-hint">edges/s</span></div>
+            <div class="wm-stat reveal" data-delay="10600"><span class="wm-num" data-counter data-target="99" data-start="10900" data-suffix="%">0%</span><span class="wm-hint">uptime</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 20. WAVEFORM ========== -->
+      <section class="slide slide-waveform" data-page-id="waveform" data-duration="70000">
+        <div class="slide-shell waveform-shell">
+          <p class="eyebrow reveal" data-delay="0">20 · AUDIO</p>
+          <h2 class="reveal" data-delay="200">Waveform Studio</h2>
+          <div class="wf-track-info reveal" data-delay="600">
+            <div class="wf-cover"></div>
+            <div class="wf-meta">
+              <p class="wf-title">Segmented Export — OST</p>
+              <p class="wf-sub">track 07 · 04:17</p>
+            </div>
+            <div class="wf-time">01:42 / 04:17</div>
+          </div>
+          <div class="wf-stage reveal" data-delay="1100">
+            <div class="wf-bars">
+              <span class="wf-bar" style="--h:36%; --d:100ms"></span><span class="wf-bar" style="--h:52%; --d:130ms"></span><span class="wf-bar" style="--h:68%; --d:160ms"></span><span class="wf-bar" style="--h:40%; --d:190ms"></span><span class="wf-bar" style="--h:76%; --d:220ms"></span><span class="wf-bar" style="--h:88%; --d:250ms"></span><span class="wf-bar" style="--h:62%; --d:280ms"></span><span class="wf-bar" style="--h:48%; --d:310ms"></span><span class="wf-bar" style="--h:72%; --d:340ms"></span><span class="wf-bar" style="--h:92%; --d:370ms"></span><span class="wf-bar" style="--h:58%; --d:400ms"></span><span class="wf-bar" style="--h:66%; --d:430ms"></span><span class="wf-bar" style="--h:78%; --d:460ms"></span><span class="wf-bar" style="--h:46%; --d:490ms"></span><span class="wf-bar" style="--h:84%; --d:520ms"></span><span class="wf-bar" style="--h:70%; --d:550ms"></span><span class="wf-bar" style="--h:54%; --d:580ms"></span><span class="wf-bar" style="--h:64%; --d:610ms"></span><span class="wf-bar" style="--h:86%; --d:640ms"></span><span class="wf-bar" style="--h:38%; --d:670ms"></span><span class="wf-bar" style="--h:74%; --d:700ms"></span><span class="wf-bar" style="--h:50%; --d:730ms"></span><span class="wf-bar" style="--h:80%; --d:760ms"></span><span class="wf-bar" style="--h:66%; --d:790ms"></span><span class="wf-bar" style="--h:44%; --d:820ms"></span><span class="wf-bar" style="--h:70%; --d:850ms"></span><span class="wf-bar" style="--h:60%; --d:880ms"></span><span class="wf-bar" style="--h:82%; --d:910ms"></span><span class="wf-bar" style="--h:56%; --d:940ms"></span><span class="wf-bar" style="--h:72%; --d:970ms"></span><span class="wf-bar" style="--h:48%; --d:1000ms"></span><span class="wf-bar" style="--h:76%; --d:1030ms"></span><span class="wf-bar" style="--h:90%; --d:1060ms"></span><span class="wf-bar" style="--h:62%; --d:1090ms"></span><span class="wf-bar" style="--h:52%; --d:1120ms"></span><span class="wf-bar" style="--h:68%; --d:1150ms"></span><span class="wf-bar" style="--h:40%; --d:1180ms"></span><span class="wf-bar" style="--h:58%; --d:1210ms"></span><span class="wf-bar" style="--h:84%; --d:1240ms"></span><span class="wf-bar" style="--h:70%; --d:1270ms"></span><span class="wf-bar" style="--h:46%; --d:1300ms"></span><span class="wf-bar" style="--h:72%; --d:1330ms"></span><span class="wf-bar" style="--h:56%; --d:1360ms"></span><span class="wf-bar" style="--h:88%; --d:1390ms"></span><span class="wf-bar" style="--h:64%; --d:1420ms"></span><span class="wf-bar" style="--h:42%; --d:1450ms"></span><span class="wf-bar" style="--h:78%; --d:1480ms"></span><span class="wf-bar" style="--h:60%; --d:1510ms"></span><span class="wf-bar" style="--h:50%; --d:1540ms"></span><span class="wf-bar" style="--h:74%; --d:1570ms"></span>
+            </div>
+            <div class="wf-playhead"></div>
+          </div>
+          <div class="wf-controls reveal" data-delay="2400">
+            <span class="wf-ctrl">◁◁</span>
+            <span class="wf-ctrl play">▶</span>
+            <span class="wf-ctrl">▷▷</span>
+            <span class="wf-mix"><span class="wf-mix-label">MIX</span><span class="wf-mix-val">STEREO</span></span>
+            <span class="wf-mix"><span class="wf-mix-label">BPM</span><span class="wf-mix-val" data-counter data-target="118" data-start="2700">0</span></span>
+            <span class="wf-mix"><span class="wf-mix-label">KEY</span><span class="wf-mix-val">A♭ MIN</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 21. NETWORK ========== -->
+      <section class="slide slide-network" data-page-id="network" data-duration="85000">
+        <div class="slide-shell network-shell">
+          <p class="eyebrow reveal" data-delay="0">21 · NETWORK</p>
+          <h2 class="reveal" data-delay="200">Dependency Graph</h2>
+          <div class="net-stage reveal" data-delay="700">
+            <svg viewBox="0 0 900 460" class="net-svg" preserveAspectRatio="xMidYMid meet">
+              <g class="net-edges">
+                <line class="net-edge" x1="120" y1="230" x2="300" y2="130" style="--begin:1500ms"/>
+                <line class="net-edge" x1="120" y1="230" x2="300" y2="330" style="--begin:1700ms"/>
+                <line class="net-edge" x1="300" y1="130" x2="480" y2="100" style="--begin:1900ms"/>
+                <line class="net-edge" x1="300" y1="130" x2="480" y2="210" style="--begin:2100ms"/>
+                <line class="net-edge" x1="300" y1="330" x2="480" y2="280" style="--begin:2300ms"/>
+                <line class="net-edge" x1="300" y1="330" x2="480" y2="380" style="--begin:2500ms"/>
+                <line class="net-edge" x1="480" y1="100" x2="680" y2="130" style="--begin:2700ms"/>
+                <line class="net-edge" x1="480" y1="210" x2="680" y2="220" style="--begin:2900ms"/>
+                <line class="net-edge" x1="480" y1="280" x2="680" y2="300" style="--begin:3100ms"/>
+                <line class="net-edge" x1="480" y1="380" x2="680" y2="370" style="--begin:3300ms"/>
+                <line class="net-edge" x1="680" y1="130" x2="820" y2="170" style="--begin:3500ms"/>
+                <line class="net-edge" x1="680" y1="220" x2="820" y2="240" style="--begin:3700ms"/>
+                <line class="net-edge" x1="680" y1="300" x2="820" y2="300" style="--begin:3900ms"/>
+              </g>
+              <g class="net-nodes">
+                <circle class="net-node n-root" cx="120" cy="230" r="26" style="--begin:1100ms"/>
+                <circle class="net-node n-lvl1" cx="300" cy="130" r="20" style="--begin:1300ms"/>
+                <circle class="net-node n-lvl1" cx="300" cy="330" r="20" style="--begin:1400ms"/>
+                <circle class="net-node n-lvl2" cx="480" cy="100" r="16" style="--begin:1800ms"/>
+                <circle class="net-node n-lvl2" cx="480" cy="210" r="16" style="--begin:2000ms"/>
+                <circle class="net-node n-lvl2" cx="480" cy="280" r="16" style="--begin:2200ms"/>
+                <circle class="net-node n-lvl2" cx="480" cy="380" r="16" style="--begin:2400ms"/>
+                <circle class="net-node n-lvl3" cx="680" cy="130" r="13" style="--begin:2800ms"/>
+                <circle class="net-node n-lvl3" cx="680" cy="220" r="13" style="--begin:3000ms"/>
+                <circle class="net-node n-lvl3" cx="680" cy="300" r="13" style="--begin:3200ms"/>
+                <circle class="net-node n-lvl3" cx="680" cy="370" r="13" style="--begin:3400ms"/>
+                <circle class="net-node n-leaf" cx="820" cy="170" r="10" style="--begin:3700ms"/>
+                <circle class="net-node n-leaf" cx="820" cy="240" r="10" style="--begin:3900ms"/>
+                <circle class="net-node n-leaf" cx="820" cy="300" r="10" style="--begin:4100ms"/>
+              </g>
+              <g class="net-labels">
+                <text class="net-label" x="120" y="280" text-anchor="middle" style="--begin:4400ms">root</text>
+                <text class="net-label" x="300" y="100" text-anchor="middle" style="--begin:4500ms">runtime</text>
+                <text class="net-label" x="300" y="370" text-anchor="middle" style="--begin:4600ms">tooling</text>
+                <text class="net-label" x="480" y="75" text-anchor="middle" style="--begin:4700ms">playwright</text>
+                <text class="net-label" x="480" y="185" text-anchor="middle" style="--begin:4800ms">ffmpeg</text>
+                <text class="net-label" x="480" y="255" text-anchor="middle" style="--begin:4900ms">vitest</text>
+                <text class="net-label" x="480" y="420" text-anchor="middle" style="--begin:5000ms">tsx</text>
+                <text class="net-label" x="820" y="158" text-anchor="middle" style="--begin:5200ms">chromium</text>
+                <text class="net-label" x="820" y="228" text-anchor="middle" style="--begin:5300ms">libx264</text>
+                <text class="net-label" x="820" y="330" text-anchor="middle" style="--begin:5400ms">esbuild</text>
+              </g>
+            </svg>
+          </div>
+          <div class="net-legend">
+            <span class="net-chip reveal" data-delay="6000" data-net>root</span>
+            <span class="net-chip reveal" data-delay="6200" data-net>cluster</span>
+            <span class="net-chip reveal" data-delay="6400" data-net>dependency</span>
+            <span class="net-chip reveal" data-delay="6600" data-net>leaf</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 22. CALENDAR ========== -->
+      <section class="slide slide-calendar" data-page-id="calendar" data-duration="80000">
+        <div class="slide-shell calendar-shell">
+          <p class="eyebrow reveal" data-delay="0">22 · PLANNING</p>
+          <h2 class="reveal" data-delay="200">October 2026</h2>
+          <div class="cal-legend reveal" data-delay="500">
+            <span class="cal-chip c-cyan">Design</span>
+            <span class="cal-chip c-gold">Ship</span>
+            <span class="cal-chip c-rose">Review</span>
+            <span class="cal-chip c-mint">Meet</span>
+          </div>
+          <div class="cal-grid reveal" data-delay="900">
+            <span class="cal-head">Mon</span><span class="cal-head">Tue</span><span class="cal-head">Wed</span><span class="cal-head">Thu</span><span class="cal-head">Fri</span><span class="cal-head">Sat</span><span class="cal-head">Sun</span>
+            <span class="cal-cell muted">28</span><span class="cal-cell muted">29</span><span class="cal-cell muted">30</span><span class="cal-cell">1</span><span class="cal-cell">2</span><span class="cal-cell weekend">3</span><span class="cal-cell weekend">4</span>
+            <span class="cal-cell">5<span class="cal-ev c-cyan" style="--begin:2000ms">design</span></span><span class="cal-cell">6<span class="cal-ev c-mint" style="--begin:2200ms">standup</span></span><span class="cal-cell">7</span><span class="cal-cell">8<span class="cal-ev c-rose" style="--begin:2400ms">review</span></span><span class="cal-cell">9<span class="cal-ev c-gold" style="--begin:2600ms">ship</span></span><span class="cal-cell weekend">10</span><span class="cal-cell weekend">11</span>
+            <span class="cal-cell">12<span class="cal-ev c-mint" style="--begin:3000ms">sync</span></span><span class="cal-cell today">13<span class="cal-ev c-cyan" style="--begin:3200ms">spec</span><span class="cal-ev c-gold" style="--begin:3600ms">demo</span></span><span class="cal-cell">14<span class="cal-ev c-rose" style="--begin:3800ms">retro</span></span><span class="cal-cell">15<span class="cal-ev c-mint" style="--begin:4000ms">meet</span></span><span class="cal-cell">16<span class="cal-ev c-cyan" style="--begin:4200ms">design</span></span><span class="cal-cell weekend">17</span><span class="cal-cell weekend">18</span>
+            <span class="cal-cell">19<span class="cal-ev c-gold" style="--begin:4800ms">ship</span></span><span class="cal-cell">20</span><span class="cal-cell">21<span class="cal-ev c-mint" style="--begin:5000ms">1:1</span></span><span class="cal-cell">22<span class="cal-ev c-rose" style="--begin:5200ms">review</span></span><span class="cal-cell">23</span><span class="cal-cell weekend">24<span class="cal-ev c-cyan" style="--begin:5400ms">offsite</span></span><span class="cal-cell weekend">25</span>
+            <span class="cal-cell">26<span class="cal-ev c-gold" style="--begin:5800ms">ship</span></span><span class="cal-cell">27<span class="cal-ev c-rose" style="--begin:6000ms">review</span></span><span class="cal-cell">28</span><span class="cal-cell">29<span class="cal-ev c-mint" style="--begin:6200ms">meet</span></span><span class="cal-cell">30<span class="cal-ev c-cyan" style="--begin:6400ms">plan</span></span><span class="cal-cell weekend">31</span><span class="cal-cell muted">1</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 23. FORM WIZARD ========== -->
+      <section class="slide slide-form" data-page-id="form-wizard" data-duration="85000">
+        <div class="slide-shell form-shell">
+          <p class="eyebrow reveal" data-delay="0">23 · FLOW</p>
+          <h2 class="reveal" data-delay="200">Checkout Wizard</h2>
+          <div class="form-stepper reveal" data-delay="700">
+            <div class="step s-done"><span class="step-dot">1</span><span class="step-label">Cart</span></div>
+            <div class="step-line"></div>
+            <div class="step s-done"><span class="step-dot">2</span><span class="step-label">Shipping</span></div>
+            <div class="step-line"></div>
+            <div class="step s-active"><span class="step-dot">3</span><span class="step-label">Payment</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-dot">4</span><span class="step-label">Review</span></div>
+          </div>
+          <div class="form-card reveal" data-delay="1400">
+            <div class="form-field reveal" data-delay="1800">
+              <label class="form-label">Cardholder name</label>
+              <div class="form-input has-value">Avery Chen</div>
+              <span class="form-check">✓</span>
+            </div>
+            <div class="form-field reveal" data-delay="2400">
+              <label class="form-label">Card number</label>
+              <div class="form-input has-value">4242 4242 4242 4242</div>
+              <span class="form-check">✓</span>
+            </div>
+            <div class="form-row">
+              <div class="form-field reveal" data-delay="3000">
+                <label class="form-label">Expires</label>
+                <div class="form-input has-value">09 / 29</div>
+                <span class="form-check">✓</span>
+              </div>
+              <div class="form-field reveal" data-delay="3400">
+                <label class="form-label">CVC</label>
+                <div class="form-input has-value">•••</div>
+                <span class="form-check">✓</span>
+              </div>
+              <div class="form-field reveal" data-delay="3800">
+                <label class="form-label">ZIP</label>
+                <div class="form-input has-value">94102</div>
+                <span class="form-check">✓</span>
+              </div>
+            </div>
+            <div class="form-summary reveal" data-delay="4500">
+              <div class="form-summary-row"><span>Subtotal</span><span>$128.00</span></div>
+              <div class="form-summary-row"><span>Shipping</span><span>$12.00</span></div>
+              <div class="form-summary-row"><span>Tax</span><span>$11.90</span></div>
+              <div class="form-summary-row total"><span>Total</span><span>$151.90</span></div>
+            </div>
+            <div class="form-actions reveal" data-delay="5300">
+              <span class="form-btn ghost">Back</span>
+              <span class="form-btn primary">Review order →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 24. MEDIA PLAYER ========== -->
+      <section class="slide slide-media" data-page-id="media-player" data-duration="75000">
+        <div class="slide-shell media-shell">
+          <p class="eyebrow reveal" data-delay="0">24 · PLAYBACK</p>
+          <h2 class="reveal" data-delay="200">Episode 07 — Deterministic Deploys</h2>
+          <div class="media-frame reveal" data-delay="700">
+            <div class="media-canvas">
+              <div class="media-title">▶ now playing</div>
+              <div class="media-waves">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="media-chrome">
+              <div class="media-scrubber">
+                <div class="media-scrub-fill"></div>
+                <div class="media-scrub-head"></div>
+              </div>
+              <div class="media-time">
+                <span>12:47</span>
+                <span>/ 38:20</span>
+              </div>
+              <div class="media-controls">
+                <span class="media-ctl">⏮</span>
+                <span class="media-ctl big">⏸</span>
+                <span class="media-ctl">⏭</span>
+                <span class="media-ctl">1.25×</span>
+                <span class="media-ctl">🔊</span>
+                <span class="media-ctl">CC</span>
+              </div>
+            </div>
+          </div>
+          <div class="media-chapters reveal" data-delay="2800">
+            <div class="media-chap"><span class="chap-time">00:00</span><span class="chap-title">Cold open</span></div>
+            <div class="media-chap"><span class="chap-time">03:12</span><span class="chap-title">The flaky merge</span></div>
+            <div class="media-chap active"><span class="chap-time">12:47</span><span class="chap-title">Deterministic builds</span></div>
+            <div class="media-chap"><span class="chap-time">24:05</span><span class="chap-title">Live rollback demo</span></div>
+            <div class="media-chap"><span class="chap-time">33:40</span><span class="chap-title">Q &amp; A</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 25. PRICING ========== -->
+      <section class="slide slide-pricing" data-page-id="pricing" data-duration="90000">
+        <div class="slide-shell pricing-shell">
+          <p class="eyebrow reveal" data-delay="0">25 · PLANS</p>
+          <h2 class="reveal" data-delay="200">Choose Your Tier</h2>
+          <div class="pricing-grid">
+            <div class="price-card reveal" data-delay="800">
+              <p class="price-name">Starter</p>
+              <p class="price-amount">$<span data-counter data-target="12" data-start="1100">0</span></p>
+              <p class="price-period">per month</p>
+              <ul class="price-feats">
+                <li><span class="tick">✓</span>1 project</li>
+                <li><span class="tick">✓</span>1080p export</li>
+                <li><span class="tick">✓</span>30 min/mo</li>
+                <li><span class="tick em">—</span>Team seats</li>
+                <li><span class="tick em">—</span>Priority render</li>
+              </ul>
+              <span class="price-cta">Start free</span>
+            </div>
+            <div class="price-card highlight reveal" data-delay="1200">
+              <span class="price-badge">Most popular</span>
+              <p class="price-name">Pro</p>
+              <p class="price-amount">$<span data-counter data-target="49" data-start="1500">0</span></p>
+              <p class="price-period">per month</p>
+              <ul class="price-feats">
+                <li><span class="tick">✓</span>10 projects</li>
+                <li><span class="tick">✓</span>4K export</li>
+                <li><span class="tick">✓</span>Unlimited minutes</li>
+                <li><span class="tick">✓</span>5 team seats</li>
+                <li><span class="tick em">—</span>SLA &amp; SSO</li>
+              </ul>
+              <span class="price-cta primary">Get Pro →</span>
+            </div>
+            <div class="price-card reveal" data-delay="1600">
+              <p class="price-name">Enterprise</p>
+              <p class="price-amount">$<span data-counter data-target="199" data-start="1900">0</span></p>
+              <p class="price-period">per month</p>
+              <ul class="price-feats">
+                <li><span class="tick">✓</span>Unlimited projects</li>
+                <li><span class="tick">✓</span>Custom render farm</li>
+                <li><span class="tick">✓</span>Unlimited seats</li>
+                <li><span class="tick">✓</span>24/7 support</li>
+                <li><span class="tick">✓</span>SLA &amp; SSO</li>
+              </ul>
+              <span class="price-cta">Contact us</span>
+            </div>
+          </div>
+          <p class="pricing-foot reveal" data-delay="2600">All plans include deterministic export · bt709 color · frame-accurate concat.</p>
+        </div>
+      </section>
+
+      <!-- ========== 26. TESTIMONIALS ========== -->
+      <section class="slide slide-testimonials" data-page-id="testimonials" data-duration="80000">
+        <div class="slide-shell testimonials-shell">
+          <p class="eyebrow reveal" data-delay="0">26 · VOICES</p>
+          <h2 class="reveal" data-delay="200">What teams say</h2>
+          <div class="tm-grid">
+            <blockquote class="tm-card reveal" data-delay="700" data-quote>
+              <p class="tm-q">“Shipped a 30-minute onboarding reel in a single pipeline run. No manual cuts, no re-render dance.”</p>
+              <footer class="tm-foot"><span class="tm-avatar a-1"></span><span class="tm-name">Priya N.</span><span class="tm-role">Developer Advocate · Linear</span></footer>
+            </blockquote>
+            <blockquote class="tm-card reveal" data-delay="1000" data-quote>
+              <p class="tm-q">“Page-scoped segments let me rebuild just scene 7 without re-encoding the other 31. Huge time saver.”</p>
+              <footer class="tm-foot"><span class="tm-avatar a-2"></span><span class="tm-name">Daniel K.</span><span class="tm-role">Staff Engineer · Ramp</span></footer>
+            </blockquote>
+            <blockquote class="tm-card reveal" data-delay="1300" data-quote>
+              <p class="tm-q">“Deterministic output means our legal screenshots finally pass the hash check. That used to be a weekly chore.”</p>
+              <footer class="tm-foot"><span class="tm-avatar a-3"></span><span class="tm-name">María L.</span><span class="tm-role">SecOps Lead · Kustomer</span></footer>
+            </blockquote>
+            <blockquote class="tm-card reveal" data-delay="1600" data-quote>
+              <p class="tm-q">“Replaced three internal tools with one CLI. Onboarding dropped from two days to two minutes.”</p>
+              <footer class="tm-foot"><span class="tm-avatar a-4"></span><span class="tm-name">Theo R.</span><span class="tm-role">DevEx · Vercel</span></footer>
+            </blockquote>
+            <blockquote class="tm-card reveal" data-delay="1900" data-quote>
+              <p class="tm-q">“The bridge protocol lets our MDX blog posts emit their own screencasts at build time. Unreal.”</p>
+              <footer class="tm-foot"><span class="tm-avatar a-5"></span><span class="tm-name">Aoife B.</span><span class="tm-role">Design Engineer · Pitch</span></footer>
+            </blockquote>
+            <blockquote class="tm-card reveal" data-delay="2200" data-quote>
+              <p class="tm-q">“30 min render with parallel encoding stays under 1 GB on disk. Ops didn't even notice it landed.”</p>
+              <footer class="tm-foot"><span class="tm-avatar a-6"></span><span class="tm-name">Kenji S.</span><span class="tm-role">Platform Eng · DoorDash</span></footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 27. FAQ ========== -->
+      <section class="slide slide-faq" data-page-id="faq" data-duration="75000">
+        <div class="slide-shell faq-shell">
+          <p class="eyebrow reveal" data-delay="0">27 · QUESTIONS</p>
+          <h2 class="reveal" data-delay="200">Frequently asked</h2>
+          <div class="faq-list">
+            <div class="faq-item reveal" data-delay="700">
+              <div class="faq-q"><span class="faq-idx">01</span><span class="faq-title">Can I export without a headless browser?</span><span class="faq-toggle">−</span></div>
+              <div class="faq-a">Yes — the recorder is abstracted behind a port; headless Chromium is the default but any frame source that honors <code>openSegment</code>/<code>closeSegment</code> works.</div>
+            </div>
+            <div class="faq-item reveal" data-delay="1500">
+              <div class="faq-q"><span class="faq-idx">02</span><span class="faq-title">How is determinism enforced?</span><span class="faq-toggle">−</span></div>
+              <div class="faq-a">libx264 runs with <code>crf 18</code>, <code>preset slow</code>, <code>yuv420p</code>, and <code>bt709</code> color. Given the same inputs, the output hash is stable.</div>
+            </div>
+            <div class="faq-item reveal" data-delay="2300">
+              <div class="faq-q"><span class="faq-idx">03</span><span class="faq-title">Does the pipeline scale past 30 minutes?</span><span class="faq-toggle">−</span></div>
+              <div class="faq-a">Parallel per-page encoding keeps disk peak at ~1 GB per hour of content. Wall-clock is dominated by the longest single encode plus the final concat.</div>
+            </div>
+            <div class="faq-item reveal" data-delay="3100">
+              <div class="faq-q"><span class="faq-idx">04</span><span class="faq-title">Can segments be re-ordered?</span><span class="faq-toggle">−</span></div>
+              <div class="faq-a">Concat respects the index field on each segment. Swap indices, re-run concat — no re-encode needed if the codec arguments stay identical.</div>
+            </div>
+            <div class="faq-item reveal" data-delay="3900">
+              <div class="faq-q"><span class="faq-idx">05</span><span class="faq-title">What happens if one encode fails?</span><span class="faq-toggle">−</span></div>
+              <div class="faq-a"><code>export:end</code> awaits every pending encode. A single failure rejects the session with the underlying ffmpeg error and skips the concat.</div>
+            </div>
+            <div class="faq-item reveal" data-delay="4700">
+              <div class="faq-q"><span class="faq-idx">06</span><span class="faq-title">Does it work on CI?</span><span class="faq-toggle">−</span></div>
+              <div class="faq-a">Yes. The CLI takes <code>--chrome-path</code> (or <code>CHROME_PATH</code>) so you can point at whatever Chromium your runner already has.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 28. GIT DIFF ========== -->
+      <section class="slide slide-diff" data-page-id="git-diff" data-duration="80000">
+        <div class="slide-shell diff-shell">
+          <p class="eyebrow reveal" data-delay="0">28 · REVIEW</p>
+          <h2 class="reveal" data-delay="200">Pull Request #128 — Parallel encoding</h2>
+          <div class="diff-meta reveal" data-delay="600">
+            <span class="diff-branch src">feat/parallel-encode</span>
+            <span class="diff-arrow">→</span>
+            <span class="diff-branch dst">main</span>
+            <span class="diff-stat add">+48</span>
+            <span class="diff-stat del">−12</span>
+            <span class="diff-stat file">3 files</span>
+          </div>
+          <div class="diff-file reveal" data-delay="1100">
+            <div class="diff-filename">src/browser/session-controller.ts</div>
+            <div class="diff-hunk">
+              <div class="diff-line ctx"><span class="ln">38</span><span class="ln">38</span><span class="code">  const encodedSegments: Array&lt;{ index: number; videoPath: string }&gt; = [];</span></div>
+              <div class="diff-line add"><span class="ln">–</span><span class="ln">39</span><span class="code">+ const pendingEncodes: Array&lt;Promise&lt;void&gt;&gt; = [];</span></div>
+              <div class="diff-line ctx"><span class="ln">39</span><span class="ln">40</span><span class="code">  let eventChain: Promise&lt;void&gt; = Promise.resolve();</span></div>
+              <div class="diff-line ctx"><span class="ln">...</span><span class="ln">...</span><span class="code"></span></div>
+              <div class="diff-line del"><span class="ln">67</span><span class="ln">–</span><span class="code">- for (const segment of pendingSegments) {</span></div>
+              <div class="diff-line del"><span class="ln">68</span><span class="ln">–</span><span class="code">-   await encodeSegment(segment);</span></div>
+              <div class="diff-line del"><span class="ln">69</span><span class="ln">–</span><span class="code">- }</span></div>
+              <div class="diff-line add"><span class="ln">–</span><span class="ln">88</span><span class="code">+ const encodePromise = runEncodeAndCleanup(segment, segmentDir);</span></div>
+              <div class="diff-line add"><span class="ln">–</span><span class="ln">89</span><span class="code">+ encodePromise.catch(() =&gt; {});</span></div>
+              <div class="diff-line add"><span class="ln">–</span><span class="ln">90</span><span class="code">+ pendingEncodes.push(encodePromise);</span></div>
+              <div class="diff-line ctx"><span class="ln">...</span><span class="ln">...</span><span class="code"></span></div>
+              <div class="diff-line add"><span class="ln">–</span><span class="ln">96</span><span class="code">+ await Promise.all(pendingEncodes);</span></div>
+            </div>
+          </div>
+          <div class="diff-comments reveal" data-delay="2400">
+            <div class="diff-comment">
+              <span class="diff-av a-2"></span>
+              <div><p class="diff-cmt-head"><strong>daniel.k</strong> · 2h ago</p><p class="diff-cmt-body">Nice — 10m render went from 13min to 11:30 in my local run.</p></div>
+            </div>
+            <div class="diff-comment">
+              <span class="diff-av a-3"></span>
+              <div><p class="diff-cmt-head"><strong>maria.l</strong> · 1h ago</p><p class="diff-cmt-body">Can we add a semaphore for max parallel encodes? My box OOMs at 32 parallel ffmpegs.</p></div>
+            </div>
+            <div class="diff-comment">
+              <span class="diff-av a-4"></span>
+              <div><p class="diff-cmt-head"><strong>theo.r</strong> · 12m ago</p><p class="diff-cmt-body">LGTM pending the concurrency cap. Approved.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 29. KANBAN ========== -->
+      <section class="slide slide-kanban" data-page-id="kanban" data-duration="85000">
+        <div class="slide-shell kanban-shell">
+          <p class="eyebrow reveal" data-delay="0">29 · BOARD</p>
+          <h2 class="reveal" data-delay="200">Sprint Kanban · Week 42</h2>
+          <div class="kb-board">
+            <div class="kb-col reveal" data-delay="600">
+              <div class="kb-col-head"><span>Backlog</span><span class="kb-count">6</span></div>
+              <div class="kb-card" data-card style="--begin:1200ms"><span class="kb-tag t-blue">Infra</span><p class="kb-title">Migrate tmp paths to os.tmpdir</p><span class="kb-meta">P2 · 3 pt</span></div>
+              <div class="kb-card" data-card style="--begin:1500ms"><span class="kb-tag t-purple">DevEx</span><p class="kb-title">Add --max-parallel-encodes flag</p><span class="kb-meta">P1 · 2 pt</span></div>
+              <div class="kb-card" data-card style="--begin:1800ms"><span class="kb-tag t-gray">Chore</span><p class="kb-title">Clean up stale segment-paths.ts</p><span class="kb-meta">P3 · 1 pt</span></div>
+              <div class="kb-card" data-card style="--begin:2100ms"><span class="kb-tag t-blue">Infra</span><p class="kb-title">Document bridge protocol</p><span class="kb-meta">P2 · 2 pt</span></div>
+            </div>
+            <div class="kb-col reveal" data-delay="900">
+              <div class="kb-col-head"><span>Todo</span><span class="kb-count">3</span></div>
+              <div class="kb-card" data-card style="--begin:2400ms"><span class="kb-tag t-rose">Bug</span><p class="kb-title">Fix CSS animation play-state scoping</p><span class="kb-meta">P0 · 1 pt</span></div>
+              <div class="kb-card" data-card style="--begin:2700ms"><span class="kb-tag t-gold">Feature</span><p class="kb-title">Per-session temp root isolation</p><span class="kb-meta">P1 · 3 pt</span></div>
+              <div class="kb-card" data-card style="--begin:3000ms"><span class="kb-tag t-purple">DevEx</span><p class="kb-title">Parallel encode refactor</p><span class="kb-meta">P1 · 5 pt</span></div>
+            </div>
+            <div class="kb-col reveal" data-delay="1200">
+              <div class="kb-col-head"><span>In Progress</span><span class="kb-count">2</span></div>
+              <div class="kb-card in-progress" data-card style="--begin:3400ms"><span class="kb-tag t-gold">Feature</span><p class="kb-title">Collapse completion signal to bridge</p><span class="kb-meta">P0 · 3 pt</span><span class="kb-av a-4"></span></div>
+              <div class="kb-card in-progress" data-card style="--begin:3700ms"><span class="kb-tag t-emerald">Task</span><p class="kb-title">Move segment naming to shared module</p><span class="kb-meta">P2 · 2 pt</span><span class="kb-av a-2"></span></div>
+            </div>
+            <div class="kb-col reveal" data-delay="1500">
+              <div class="kb-col-head"><span>Done</span><span class="kb-count">5</span></div>
+              <div class="kb-card done" data-card style="--begin:4100ms"><span class="kb-tag t-emerald">Task</span><p class="kb-title">Drop unused endSelector</p><span class="kb-meta">P2 · 1 pt</span><span class="kb-av a-1"></span></div>
+              <div class="kb-card done" data-card style="--begin:4400ms"><span class="kb-tag t-gold">Feature</span><p class="kb-title">Extend demo-rich to 10 minutes</p><span class="kb-meta">P1 · 3 pt</span><span class="kb-av a-3"></span></div>
+              <div class="kb-card done" data-card style="--begin:4700ms"><span class="kb-tag t-rose">Bug</span><p class="kb-title">Race on first CDP frame</p><span class="kb-meta">P1 · 2 pt</span><span class="kb-av a-5"></span></div>
+              <div class="kb-card done" data-card style="--begin:5000ms"><span class="kb-tag t-blue">Infra</span><p class="kb-title">Cross-platform entry path resolver</p><span class="kb-meta">P2 · 1 pt</span><span class="kb-av a-6"></span></div>
+              <div class="kb-card done" data-card style="--begin:5300ms"><span class="kb-tag t-purple">DevEx</span><p class="kb-title">--keep-artifacts flag</p><span class="kb-meta">P2 · 1 pt</span><span class="kb-av a-2"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 30. STOCK CHART ========== -->
+      <section class="slide slide-stock" data-page-id="stock-chart" data-duration="80000">
+        <div class="slide-shell stock-shell">
+          <p class="eyebrow reveal" data-delay="0">30 · MARKETS</p>
+          <h2 class="reveal" data-delay="200">AAPL · Last 24 Hours</h2>
+          <div class="stock-head reveal" data-delay="500">
+            <div class="stock-price"><span class="stock-big">$<span data-counter data-target="187" data-start="800">0</span>.<span data-counter data-target="42" data-start="800">00</span></span><span class="stock-delta up">+2.14 (1.15%)</span></div>
+            <div class="stock-toggles">
+              <span class="stock-toggle">1H</span><span class="stock-toggle active">24H</span><span class="stock-toggle">1W</span><span class="stock-toggle">1M</span><span class="stock-toggle">1Y</span>
+            </div>
+          </div>
+          <div class="stock-stage reveal" data-delay="1100">
+            <svg viewBox="0 0 960 320" class="stock-svg" preserveAspectRatio="none">
+              <g class="stock-grid">
+                <line x1="0" y1="40" x2="960" y2="40"/>
+                <line x1="0" y1="120" x2="960" y2="120"/>
+                <line x1="0" y1="200" x2="960" y2="200"/>
+                <line x1="0" y1="280" x2="960" y2="280"/>
+              </g>
+              <g class="stock-candles">
+                <g class="candle up" style="--begin:1400ms"><line x1="24" y1="160" x2="24" y2="220"/><rect x="18" y="180" width="12" height="30"/></g>
+                <g class="candle up" style="--begin:1480ms"><line x1="60" y1="150" x2="60" y2="210"/><rect x="54" y="160" width="12" height="42"/></g>
+                <g class="candle down" style="--begin:1560ms"><line x1="96" y1="140" x2="96" y2="220"/><rect x="90" y="160" width="12" height="50"/></g>
+                <g class="candle up" style="--begin:1640ms"><line x1="132" y1="120" x2="132" y2="200"/><rect x="126" y="140" width="12" height="50"/></g>
+                <g class="candle up" style="--begin:1720ms"><line x1="168" y1="100" x2="168" y2="180"/><rect x="162" y="120" width="12" height="50"/></g>
+                <g class="candle down" style="--begin:1800ms"><line x1="204" y1="110" x2="204" y2="200"/><rect x="198" y="130" width="12" height="60"/></g>
+                <g class="candle down" style="--begin:1880ms"><line x1="240" y1="130" x2="240" y2="220"/><rect x="234" y="150" width="12" height="60"/></g>
+                <g class="candle up" style="--begin:1960ms"><line x1="276" y1="140" x2="276" y2="230"/><rect x="270" y="160" width="12" height="60"/></g>
+                <g class="candle up" style="--begin:2040ms"><line x1="312" y1="100" x2="312" y2="190"/><rect x="306" y="120" width="12" height="60"/></g>
+                <g class="candle up" style="--begin:2120ms"><line x1="348" y1="80" x2="348" y2="160"/><rect x="342" y="100" width="12" height="50"/></g>
+                <g class="candle down" style="--begin:2200ms"><line x1="384" y1="90" x2="384" y2="170"/><rect x="378" y="110" width="12" height="50"/></g>
+                <g class="candle up" style="--begin:2280ms"><line x1="420" y1="70" x2="420" y2="150"/><rect x="414" y="90" width="12" height="50"/></g>
+                <g class="candle up" style="--begin:2360ms"><line x1="456" y1="60" x2="456" y2="130"/><rect x="450" y="70" width="12" height="50"/></g>
+                <g class="candle up" style="--begin:2440ms"><line x1="492" y1="70" x2="492" y2="140"/><rect x="486" y="80" width="12" height="50"/></g>
+                <g class="candle down" style="--begin:2520ms"><line x1="528" y1="80" x2="528" y2="160"/><rect x="522" y="100" width="12" height="50"/></g>
+                <g class="candle down" style="--begin:2600ms"><line x1="564" y1="100" x2="564" y2="180"/><rect x="558" y="120" width="12" height="50"/></g>
+                <g class="candle up" style="--begin:2680ms"><line x1="600" y1="110" x2="600" y2="180"/><rect x="594" y="130" width="12" height="40"/></g>
+                <g class="candle up" style="--begin:2760ms"><line x1="636" y1="90" x2="636" y2="160"/><rect x="630" y="110" width="12" height="40"/></g>
+                <g class="candle up" style="--begin:2840ms"><line x1="672" y1="70" x2="672" y2="140"/><rect x="666" y="90" width="12" height="40"/></g>
+                <g class="candle down" style="--begin:2920ms"><line x1="708" y1="80" x2="708" y2="150"/><rect x="702" y="100" width="12" height="40"/></g>
+                <g class="candle up" style="--begin:3000ms"><line x1="744" y1="60" x2="744" y2="130"/><rect x="738" y="80" width="12" height="40"/></g>
+                <g class="candle up" style="--begin:3080ms"><line x1="780" y1="50" x2="780" y2="120"/><rect x="774" y="70" width="12" height="40"/></g>
+                <g class="candle up" style="--begin:3160ms"><line x1="816" y1="40" x2="816" y2="110"/><rect x="810" y="50" width="12" height="50"/></g>
+                <g class="candle up" style="--begin:3240ms"><line x1="852" y1="30" x2="852" y2="100"/><rect x="846" y="40" width="12" height="50"/></g>
+              </g>
+              <path class="stock-ma" d="M24 190 L60 180 L96 175 L132 160 L168 140 L204 150 L240 170 L276 180 L312 150 L348 120 L384 130 L420 110 L456 90 L492 100 L528 120 L564 140 L600 150 L636 130 L672 110 L708 120 L744 100 L780 90 L816 75 L852 60"/>
+            </svg>
+          </div>
+          <div class="stock-kpi-row reveal" data-delay="3800">
+            <div class="stock-kpi"><span class="stock-k-label">Vol</span><span class="stock-k-val" data-counter data-target="62" data-start="4000" data-format="compact" data-suffix="M">0</span></div>
+            <div class="stock-kpi"><span class="stock-k-label">Hi</span><span class="stock-k-val">$188.92</span></div>
+            <div class="stock-kpi"><span class="stock-k-label">Lo</span><span class="stock-k-val">$184.10</span></div>
+            <div class="stock-kpi"><span class="stock-k-label">Mkt cap</span><span class="stock-k-val">$2.91T</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 31. WEATHER ========== -->
+      <section class="slide slide-weather" data-page-id="weather" data-duration="70000">
+        <div class="slide-shell weather-shell">
+          <p class="eyebrow reveal" data-delay="0">31 · FORECAST</p>
+          <h2 class="reveal" data-delay="200">7-day Outlook — Oakland, CA</h2>
+          <div class="w-today reveal" data-delay="500">
+            <div class="w-icon-big sunny">☀</div>
+            <div class="w-today-main">
+              <p class="w-today-temp"><span data-counter data-target="72" data-start="800" data-suffix="°">0°</span></p>
+              <p class="w-today-label">Clear &amp; breezy</p>
+              <p class="w-today-hint">High 74° · Low 58° · Wind 11 mph NW</p>
+            </div>
+            <div class="w-today-extra">
+              <div class="w-ex-row"><span>Humidity</span><span data-counter data-target="43" data-start="1100" data-suffix="%">0%</span></div>
+              <div class="w-ex-row"><span>UV Index</span><span data-counter data-target="6" data-start="1300">0</span></div>
+              <div class="w-ex-row"><span>Sunset</span><span>7:48 PM</span></div>
+            </div>
+          </div>
+          <div class="w-grid">
+            <div class="w-day reveal" data-delay="1800"><p class="w-day-lbl">Mon</p><div class="w-icon sunny">☀</div><p class="w-hi">74°</p><p class="w-lo">58°</p></div>
+            <div class="w-day reveal" data-delay="2000"><p class="w-day-lbl">Tue</p><div class="w-icon part">⛅</div><p class="w-hi">71°</p><p class="w-lo">57°</p></div>
+            <div class="w-day reveal" data-delay="2200"><p class="w-day-lbl">Wed</p><div class="w-icon part">⛅</div><p class="w-hi">69°</p><p class="w-lo">55°</p></div>
+            <div class="w-day reveal" data-delay="2400"><p class="w-day-lbl">Thu</p><div class="w-icon rain">🌧</div><p class="w-hi">62°</p><p class="w-lo">54°</p></div>
+            <div class="w-day reveal" data-delay="2600"><p class="w-day-lbl">Fri</p><div class="w-icon rain">🌧</div><p class="w-hi">60°</p><p class="w-lo">53°</p></div>
+            <div class="w-day reveal" data-delay="2800"><p class="w-day-lbl">Sat</p><div class="w-icon part">⛅</div><p class="w-hi">65°</p><p class="w-lo">54°</p></div>
+            <div class="w-day reveal" data-delay="3000"><p class="w-day-lbl">Sun</p><div class="w-icon sunny">☀</div><p class="w-hi">70°</p><p class="w-lo">56°</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 32. CLOSING ========== -->
+      <section class="slide slide-closing" data-page-id="closing" data-duration="30000">
+        <div class="backdrop-aurora backdrop-warm"></div>
+        <div class="slide-shell closing-shell">
+          <p class="eyebrow reveal" data-delay="0">32 · FIN</p>
+          <h1 class="gradient-text closing-title">
+            <span class="char-reveal" data-delay="400">Thank</span>
+            <span class="char-reveal" data-delay="600">You.</span>
+          </h1>
+          <p class="lede reveal" data-delay="1800">
+            30 minutes. 32 scenes. 54,000+ frames. One deterministic MP4.
+          </p>
+          <div class="chip-cluster">
+            <span class="chip c-cyan reveal" data-delay="3000">Playwright</span>
+            <span class="chip c-gold reveal" data-delay="3200">Chromium CDP</span>
+            <span class="chip c-rose reveal" data-delay="3400">libx264</span>
+            <span class="chip c-mint reveal" data-delay="3600">tune animation</span>
+            <span class="chip c-lilac reveal" data-delay="3800">crf 18</span>
+            <span class="chip c-sun reveal" data-delay="4000">yuv420p</span>
+            <span class="chip c-cyan reveal" data-delay="4200">bt709</span>
+            <span class="chip c-gold reveal" data-delay="4400">page-scoped segments</span>
+            <span class="chip c-rose reveal" data-delay="4600">real-time capture</span>
+            <span class="chip c-mint reveal" data-delay="4800">concat re-encode</span>
+          </div>
+          <p class="signature reveal" data-delay="6000">— html-segmented-export · 2026 —</p>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button data-export-start type="button">Start</button>
+        <button data-export-end type="button">End</button>
+      </div>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

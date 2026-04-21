@@ -1,0 +1,25 @@
+{
+  "name": "html-segmented-export",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "html-export": "./dist/src/cli/main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "render:rich": "tsx src/cli/main.ts --entry demo-rich/index.html --output dist/demo-rich.mp4 --width 1280 --height 720 --fps 30 --start-selector \"[data-export-start]\" --timeout 2700000"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright": "^1.54.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
